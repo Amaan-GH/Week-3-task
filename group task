@@ -1,0 +1,8 @@
+window -title "Buttons" -widthHeight 200 100 doesEverythingUI;
+columnLayout -adjustableColumn true -rowSpacing 10;
+    button -label "Create a Cube" -command "polyCube";
+    button -label "Create wheels" - command "polySphere";
+setParent ..;
+
+
+showWindow doesEverythingUI;
