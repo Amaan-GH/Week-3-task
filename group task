@@ -49,4 +49,46 @@ global proc createWheels() {
     group -n "carWheels_GRP" $allWheels;
     print "// Wheels created and grouped under carWheels_GRP.\n";
 }
+
+
+
+// two UI
+if (`window -exists carUI`) {deleteUI carUI;}
+window -widthHeight 230 110 -title "Car Builder" carUI;
+// Layout
+columnLayout -adjustableColumn true;
+    button -label "Create Car Base" -command "createCarBase()";
+    button -label "Create Wheels" -command "createWheels()";
+showWindow;
+// Function to create the car base (a simple square block)
+global proc createCarBase() {
+    // Delete existing base if any
+    if (`objExists "carBase"`) {
+        delete "carBase";
+    }
+    // Create a polygon cube for the base
+    polyCube -w 5 -h 2 -d 2 -name "carBase";
+    move 0 2 0 "carBase"; 
+}
+
+global proc createCarWheels()
+{
+    string $wheelNames[] = {"FL", "FR", "RL", "RR"};
+    float $offsetZ[] = {1.3, -1.3, -1.1, 1.3};
+    float $offsetX[] = {-1.7, 1.8, -1.7, 2.0};
  
+    string $allWheels[];
+ 
+    for ($i = 0; $i < 4; $i++)
+    {
+        string $wheel[] = `polyCylinder -r 1 -h 0.6 -sx 20 -n ("wheel_" + $wheelNames[$i])`;
+        xform -ws -t $offsetX[$i] 1 $offsetZ[$i];
+        rotate 90 0 0 $wheel[0];
+        $allWheels[size($allWheels)] = $wheel[0];
+    }
+ 
+    group -n "carWheels_GRP" $allWheels;
+    print "// Wheels created and grouped under carWheels_GRP.\n";
+}
+
+carRigUI();
