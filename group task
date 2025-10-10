@@ -13,6 +13,8 @@ showWindow doesEverythingUI;
 
 
 
+
+
 // Check if the UI exists and delete if so
 if (`window -exists carUI`) deleteUI -window carUI;
  
@@ -49,6 +51,14 @@ global proc createWheels() {
     group -n "carWheels_GRP" $allWheels;
     print "// Wheels created and grouped under carWheels_GRP.\n";
 }
+
+
+
+
+
+
+
+
 
 
 
