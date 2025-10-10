@@ -6,3 +6,47 @@ setParent ..;
 
 
 showWindow doesEverythingUI;
+
+
+
+
+
+
+
+// Check if the UI exists and delete if so
+if (`window -exists carUI`) deleteUI -window carUI;
+ 
+// Create the main window
+window -widthHeight 230 110 -title "Car Builder" carUI;
+ 
+// Layout with buttons
+columnLayout -adjustableColumn true;
+    button -label "Create Car Base" -command "createCarBase()";
+    button -label "Create Wheels" -command "createWheels()";
+showWindow;
+ 
+// Function to create car base
+global proc createCarBase() {
+    if (`objExists "carBase"`) delete "carBase";
+    polyCube -w 3.5 -h 3 -d 8 -name "carBase";
+    move 0 2 0 "carBase";
+}
+ 
+// Function to create wheels
+global proc createWheels() {
+    string $wheelNames[] = {"FL", "FR", "RL", "RR"};
+    float $offsetX[] = {-2, 2, -2, 2};
+    float $offsetZ[] = {3.5, 3.5, -3.5, -3.5};
+    string $allWheels[];
+ 
+    for ($i = 0; $i < 4; $i++) {
+        string $wheel[] = `polyCylinder -r 1 -h 0.6 -sx 20 -n ("wheel_" + $wheelNames[$i])`;
+        move $offsetX[$i] 1 $offsetZ[$i] $wheel[0];
+        rotate 0 0 90 $wheel[0];
+        $allWheels[size($allWheels)] = $wheel[0];
+    }
+ 
+    group -n "carWheels_GRP" $allWheels;
+    print "// Wheels created and grouped under carWheels_GRP.\n";
+}
+ 
