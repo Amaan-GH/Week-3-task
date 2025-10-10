@@ -132,3 +132,41 @@ global proc createWheels() {
     }
 
 carRigUI();
+
+window -title "Buttons" -widthHeight 200 100 doesEverythingUI;
+columnLayout -adjustableColumn true -rowSpacing 10;
+    button -label "Create Body" -command "createCarBase";
+    button -label "Create wheels" - command "createWheels";
+setParent ..;
+
+showWindow;
+
+global proc createCarBase() {
+    polyCube -w 3.5 -h 3 -d 8 -name "carBase";
+    move 0 2 0 "carBase";
+}
+
+global proc createWheels() {
+    string $wheel1[] = `polyCylinder`;
+    rename $wheel1[0] "wheel1";
+    move 2 1 -3.5;
+    rotate 0 0 -90;
+    
+    string $wheel2[] = `polyCylinder`;
+    select $wheel2;
+    rename $wheel2[0] "wheel2";
+    move -2 1 -3.5;
+    rotate 0 0 -90;
+    
+    string $wheel3[] = `polyCylinder`;
+    select $wheel3;
+    rename $wheel3[0] "wheel3";
+    move 2 1 3.5;
+    rotate 0 0 90;
+    
+    string $wheel4[] = `polyCylinder`;
+    select $wheel4;
+    rename $wheel4[0] "wheel4";
+    move -2 1 3.5;
+    rotate 0 0 90;
+    }
